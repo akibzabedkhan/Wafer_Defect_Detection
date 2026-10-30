@@ -1,0 +1,19 @@
+{
+  "cache_path": "datasets/wm811k_singles_52.npz",
+  "spatial_dir": "src/SpatialSegment",
+  "rebuild_cache": false,
+  "out_dir": "checkpoints/gru_wm811k",
+  "img_size": 52,
+  "batch_size": 128,
+  "epochs": 50,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "hidden_size": 128,
+  "num_layers": 2,
+  "num_workers": 0,
+  "seed": 42,
+  "sampler": "legacy",
+  "samples_per_epoch": null,
+  "cls_threshold": 0.5,
+  "device": "cuda"
+}

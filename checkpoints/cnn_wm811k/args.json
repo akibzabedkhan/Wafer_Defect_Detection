@@ -1,0 +1,16 @@
+{
+  "cache_path": "datasets/wm811k_singles_52.npz",
+  "spatial_dir": "src/SpatialSegment",
+  "rebuild_cache": false,
+  "out_dir": "checkpoints/cnn_wm811k",
+  "epochs": 50,
+  "lr": 0.0001,
+  "dropout": 0.25,
+  "batch_size": 64,
+  "sampler": "legacy",
+  "samples_per_epoch": null,
+  "no_augment": false,
+  "decode": "threshold",
+  "num_workers": 0,
+  "seed": 42
+}

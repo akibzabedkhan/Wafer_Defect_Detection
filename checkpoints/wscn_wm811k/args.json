@@ -1,0 +1,22 @@
+{
+  "cache_path": "datasets/wm811k_singles_52.npz",
+  "spatial_dir": "src/SpatialSegment",
+  "rebuild_cache": false,
+  "out_dir": "checkpoints/wscn_wm811k",
+  "stage": "all",
+  "img_size": 128,
+  "resize": "area",
+  "batch_size": 32,
+  "pretrain_epochs": 30,
+  "finetune_epochs": 15,
+  "lr": 0.001,
+  "temperature": 0.05,
+  "plateau_patience": 20,
+  "use_best_pretrain": false,
+  "sampler": "legacy",
+  "samples_per_epoch": 30000,
+  "no_augment": false,
+  "num_workers": 2,
+  "seed": 42,
+  "device": "cuda"
+}

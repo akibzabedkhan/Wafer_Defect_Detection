@@ -1,0 +1,23 @@
+{
+  "npz_path": "datasets/MixedWM38.npz",
+  "cache_path": "datasets/wm811k_singles_52.npz",
+  "spatial_dir": "src/SpatialSegment",
+  "out_dir": "checkpoints/lightwmnet_synth",
+  "img_size": 128,
+  "batch_size": 128,
+  "epochs": 100,
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "num_workers": 0,
+  "seed": 42,
+  "pairs_per_combo": 100,
+  "synth_from_train_only": false,
+  "samples_per_epoch": null,
+  "dice_weight": 1.0,
+  "no_augment": false,
+  "cls_threshold": 0.5,
+  "min_area": 3,
+  "no_amp": false,
+  "device": "cuda"
+}

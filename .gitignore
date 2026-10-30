@@ -2,3 +2,21 @@ data/
 defect_detect_env/
 *.npz
 *.pkl
+# Old runs with non-shared splits (kept locally, not pushed)
+legacy/
+
+# Data (public datasets, too large for GitHub)
+datasets/
+*.npy
+
+# Python / editor
+__pycache__/
+.vscode/
+
+# Only best.pt is used for reported results
+checkpoints/**/last*.pt
+
+# Keep the saved splits so the exact test sets are reproducible
+!checkpoints/**/test_idx.npy
+!checkpoints/**/val_idx.npy
+!checkpoints/**/splits.npz
