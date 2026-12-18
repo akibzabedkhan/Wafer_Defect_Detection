@@ -1,4 +1,4 @@
-Semiconductor Wafer Defect Segmentation and Classification for Yield Analysis using U-Net architecture
+# Semiconductor Wafer Defect Segmentation and Classification for Yield Analysis using U-Net architecture
 
 This github contains the code for models, trained checkpoints, and visualizations created during research. 
 Each defect-detection model is compared against the MixedWM38K and WM-811K datasets. The SpatialU-net and 
@@ -15,15 +15,15 @@ pandas
 matplotlib 
 opencv-python
 
-##Download the datasets into a datasets/ folder at the project root:
+## Download the datasets into a datasets/ folder at the project root:
 - datasets/MixedWM38.npz: https://github.com/Junliangwangdhu/WaferMap
 - datasets/WM811K.pkl: https://www.kaggle.com/datasets/qingyi/wm811k-wafer-map
 
-##Saved checkpoints
+## Saved checkpoints
 Certain pre-trained checkpoints are saved in order to reproduce results.
 
 
-##In order to run tests:
+## In order to run tests:
 From the project root:
 
 python -m src.cnn.train_cnn_shared            # CNN, MixedWM38
