@@ -20,3 +20,9 @@ checkpoints/**/last*.pt
 !checkpoints/**/test_idx.npy
 !checkpoints/**/val_idx.npy
 !checkpoints/**/splits.npz
+
+# Preprocessed and synthetic data shared with the repo
+!data_preprocessing/processed/*.npz
+
+# Model data-loading code (not datasets)
+!src/**/data/
