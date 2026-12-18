@@ -1,0 +1,47 @@
+o evaluate the model's performance for wafer defect detection on single and mixed wafers, we utilize standard segmentation metrics.
+Intersection Over Union per class (IoU) is the standard for measuring the accuracy of segmentation models by measuring the pixel overlap of the predicted mask compared to the ground truth mask \cite{everingham2010pascal}.
+\begin{equation}
+\text{IoU}_c = \frac{TP_c}{TP_c + FP_c + FN_c}
+\end{equation}
+where c is the class index. TP is the true positives, FP is the false positives, and FN is the false negatives for that class. 
+%The output IoU is the overlap between the predicted and true positive class dies.
+
+Precision and Recall across each class are computed as follows:
+\begin{equation}
+\text{Precision}_c = \frac{TP_c}{TP_c + FP_c}, \qquad
+\text{Recall}_c = \frac{TP_c}{TP_c + FN_c}
+\end{equation}
+Precision is the percentage of predicted class dies that are actually the correct class. Recall is the percentage of true class dies that the model predicts. 
+
+F1 score across classes is calculated as follows:
+\begin{equation}
+F1_c = \frac{2 \times \text{Precision}_c \times \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c}
+\end{equation}
+F1 is the harmonic mean of the precision and recall scores of the class.
+
+We compute the Unweighted Mean IoU as follows:
+\begin{equation}
+\text{mIoU}_{\text{unweighted}} = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} \text{IoU}_c
+\end{equation}
+where mIoU is the mean IoU across the defect classes regardless of defect class count. 
+
+We also compute the Weighted Mean IoU, where the IoU score is weighted by instance count $n_c = TP_c + FN_c$ (ground-truth positive pixel count):
+\begin{equation}
+\text{mIoU}_{\text{weighted}} = \frac{\sum_{c \in \mathcal{C}} n_c \cdot \text{IoU}_c}{\sum_{c \in \mathcal{C}} n_c}
+\end{equation}
+where mIoU weighted is the mean of IoU across defect classes and weighted based on the number of ground truth defect dies per class. nc is the total number of true dies of class in the test set. 
+
+Finally, we calculate Per-combo IoU for mixed classes in the synthetic dataset.
+It is restricted to the classes $\mathcal{A}_{\text{combo}}$ present in a given fused combination, and the equation is as follows:
+\begin{equation}
+\text{mIoU}_{\text{combo}} = \frac{1}{|\mathcal{A}_{\text{combo}}|} \sum_{c \in \mathcal{A}_{\text{combo}}} \text{IoU}_c
+\end{equation}
+where mIoU for combinations is the mean IoU of a class combination of 2 or more classes. $\mathcal{A}$ is the set of defect classes in the combination. 
+
+Additionally, for the yield analysis, to implement the mixed-trained model on the full WM38K dataset, we utilize the following metrics to evaluate the defect metrics and yield loss across the full dataset:
+
+1. \textbf{Total dies lost} is the total count of every single die in the dataset attributed to its respective class.
+
+2. \textbf{Defect Area Ratio} is the average percentage of dies lost to a class, when that defect class is determined to be present on an individual wafer.
+
+3. \textbf{Percent of Total loss} is the collective total percentage of defected dies of each class across the dataset. E.g., which classes cause the most defect loss across all defect wafers of the dataset.
