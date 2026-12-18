@@ -2,7 +2,7 @@ Semiconductor Wafer Defect Segmentation and Classification for Yield Analysis us
 
 This github contains the code for models, trained checkpoints, and visualizations created during research. 
 Each defect-detection model is compared against the MixedWM38K and WM-811K datasets. The SpatialU-net and 
-LightWMNet are trained with mixed wafers for comparison and the SpatialU-net is used for a yield analsysis 
+LightWMNet are trained with mixed wafers for comparison and the SpatialU-net is used for a yield analysis 
 on the WM38K dataset.
 
 ## Setup
