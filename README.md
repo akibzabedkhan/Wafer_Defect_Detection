@@ -24,8 +24,9 @@ Certain pre-trained checkpoints are saved in order to reproduce results.
 
 
 ## In order to run tests:
-From the project root:
+**From the project root:**
 
+```
 python -m src.cnn.train_cnn_shared            # CNN, MixedWM38
 python -m src.cnn.eval_cnn_shared
 python -m src.cnn.train_cnn_wm811k            # CNN, WM-811K (evaluates at the end)
@@ -37,15 +38,17 @@ python src/SpatialSegment/SpatialTrain.py     # Spatial U-Net
 python src/SpatialSegment/SpatialHoldoutEval.py
 python src/SpatialSegment/SpatialEvalPseudo.py
 python src/SpatialSegment/SpatialYield.py
-
+```
 
 **From src/:**
 
+```
 python -m gru.train          && python -m gru.evaluate
 python -m lstm.train         && python -m lstm.evaluate
 python -m lightwmnet.train   && python -m lightwmnet.evaluate
 python -m wscn.train         && python -m wscn.evaluate
 python -m <model>.train_wm811k && python -m <model>.evaluate_wm811k   # WM-811K versions
+```
 
 ## Preprocessed data
 data_preprocessing/ contains the preprocessing and synthetic data code.
