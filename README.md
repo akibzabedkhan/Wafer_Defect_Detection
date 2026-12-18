@@ -19,10 +19,6 @@ opencv-python
 - datasets/MixedWM38.npz: https://github.com/Junliangwangdhu/WaferMap
 - datasets/WM811K.pkl: https://www.kaggle.com/datasets/qingyi/wm811k-wafer-map
 
-## Preprocessed data
-data_preprocessing/ contains the preprocessing and synthetic data code.
-Copy the files in data_preprocessing/processed/ into datasets/ before running the scripts.
-
 ##Saved checkpoints
 Certain pre-trained checkpoints are saved in order to reproduce results.
 
@@ -50,3 +46,7 @@ python -m lstm.train         && python -m lstm.evaluate
 python -m lightwmnet.train   && python -m lightwmnet.evaluate
 python -m wscn.train         && python -m wscn.evaluate
 python -m <model>.train_wm811k && python -m <model>.evaluate_wm811k   # WM-811K versions
+
+## Preprocessed data
+data_preprocessing/ contains the preprocessing and synthetic data code.
+Copy the files in data_preprocessing/processed/ into datasets/ before running the scripts.
